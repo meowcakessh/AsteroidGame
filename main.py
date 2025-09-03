@@ -1,4 +1,4 @@
-import pygame
+import pygame, sys
 from constants import * #only import necessary constants in larger projects
 from player import *
 from asteroid import *
@@ -35,6 +35,10 @@ def main():
             item.draw(screen)
         updatable.update(dt)
     
+        for asteroid in asteroids: 
+            if asteroid.collides(player):
+                print("Game over!")
+                sys.exit()
 
         pygame.display.flip()
 

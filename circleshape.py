@@ -1,7 +1,7 @@
 import pygame
 
 # Base class for game objects
-class CircleShape(pygame.sprite.Sprite): #i did not build this it was copy pasta from boot.dev
+class CircleShape(pygame.sprite.Sprite): #i did not build this (except vvv) it was copy pasta from boot.dev
     def __init__(self, x, y, radius):
         if hasattr(self, "containers"):
             super().__init__(self.containers)
@@ -19,3 +19,9 @@ class CircleShape(pygame.sprite.Sprite): #i did not build this it was copy pasta
     def update(self, dt):
         # sub-classes must override
         pass
+
+    def collides(self, other_circle): #i did build this tho; pass a CircleShape obj
+        return self.radius + other_circle.radius >= self.position.distance_to(other_circle.position)
+            
+
+        
