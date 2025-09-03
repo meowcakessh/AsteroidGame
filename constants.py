@@ -1,3 +1,4 @@
+#i did not build/set this, it was copy pasta from boot.dev
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 
